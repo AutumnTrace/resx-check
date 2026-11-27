@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ResxCheck/ResxCheck.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ResxCheck.Tests/ResxCheck.Tests.csproj" />
+  </Folder>
+</Solution>

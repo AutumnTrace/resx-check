@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>resx-check</AssemblyName>
+    <RootNamespace>ResxCheck</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ResxCheck.Tests" />
+  </ItemGroup>
+
+</Project>
