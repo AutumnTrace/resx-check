@@ -1,0 +1,38 @@
+name: Release
+
+# Push a tag v<Version> (matching Directory.Build.props) on a commit that has
+# docs/releases/v<Version>.md. The workflow tests that revision, packs it, smoke-tests
+# the package from a local feed and publishes a GitHub release with the assets.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  TESTINGPLATFORM_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet restore resx-check.slnx --locked-mode
+      - run: dotnet build resx-check.slnx -c Release --no-restore
+      - run: dotnet test --solution resx-check.slnx -c Release --no-build
+      - name: Pack, smoke-test and collect the release assets
+        run: scripts/build-release.sh "$GITHUB_REF_NAME"
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/release/* \
+            --verify-tag \
+            --title "resx-check ${GITHUB_REF_NAME#v}" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md"

@@ -52,11 +52,6 @@ public class PlaceholderScannerTests
     [MemberData(nameof(ValidFormats))]
     public void Agrees_with_string_Format_on_which_arguments_are_shown(string format, int[] expected)
     {
-        if (expected.Contains(999999))
-        {
-            return; // a million marker arguments would only slow the test down
-        }
-
         Assert.Equal(expected, ShownByStringFormat(format));
     }
 

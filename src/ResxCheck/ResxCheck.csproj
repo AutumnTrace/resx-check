@@ -6,7 +6,21 @@
     <RootNamespace>ResxCheck</RootNamespace>
   </PropertyGroup>
 
+  <PropertyGroup Label="Package">
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>resx-check</ToolCommandName>
+    <PackageId>resx-check</PackageId>
+    <Description>Checks .resx translations against the neutral file before a release: missing locale files, missing, extra and duplicate keys, composite format syntax and placeholder indices. Text and JSON output, exit codes for CI.</Description>
+    <PackageTags>resx;localization;translation;string-format;i18n;dotnet-tool</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/AutumnTrace/resx-check</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/AutumnTrace/resx-check</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+  </PropertyGroup>
+
   <ItemGroup>
+    <None Include="PACKAGE.md" Pack="true" PackagePath="/" />
     <InternalsVisibleTo Include="ResxCheck.Tests" />
   </ItemGroup>
 

@@ -1,0 +1,45 @@
+# Example workflow for a repository that ships .resx translations.
+# Copy it to .github/workflows/resx-check.yml and change the paths and cultures.
+#
+# It expects resx-check in the repository's tool manifest, the same way
+# examples/ReceiptApp/.config/dotnet-tools.json does:
+#   dotnet new tool-manifest
+#   dotnet tool install resx-check --version 0.1.0 --add-source <folder with the .nupkg>
+#
+# resx-check is not published on nuget.org, so the job downloads the package from the
+# GitHub release and restores the tool from that folder.
+name: Translations
+
+on:
+  pull_request:
+    paths:
+      - "**/*.resx"
+      - "**/resx-check.json"
+
+permissions:
+  contents: read
+
+jobs:
+  resx-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Download resx-check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v0.1.0 --repo AutumnTrace/resx-check --pattern "resx-check.0.1.0.nupkg" --dir "$RUNNER_TEMP/resx-check"
+      - name: Restore local tools
+        run: dotnet tool restore --add-source "$RUNNER_TEMP/resx-check"
+      - name: Check translations
+        # Exit code 1 (findings) or 2 (unreadable file, bad arguments) fails the job.
+        run: dotnet resx-check src/App/Resources --base Strings.resx --cultures ro,ru --report resx-check-report.json
+      - name: Keep the JSON report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: resx-check-report
+          path: resx-check-report.json
+          if-no-files-found: ignore
