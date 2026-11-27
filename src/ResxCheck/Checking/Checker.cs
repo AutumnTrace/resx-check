@@ -30,7 +30,8 @@ internal enum FileStatus
     NotCompared,
 }
 
-internal sealed record FileResult(string? Culture, string File, FileStatus Status, int StringEntries, int SkippedEntries);
+/// <param name="FormattedCompared">Formatted keys whose placeholders were compared with the neutral text.</param>
+internal sealed record FileResult(string? Culture, string File, FileStatus Status, int StringEntries, int SkippedEntries, int FormattedCompared = 0);
 
 internal sealed record ManifestResult(string File, IReadOnlyList<string> FormattedKeys);
 
@@ -255,6 +256,7 @@ internal static partial class Checker
                     });
             }
 
+            var compared = 0;
             foreach (var (key, neutralFormat) in contract.Formatted)
             {
                 if (neutralFormat is null || !strings.TryGetValue(key, out var entry))
@@ -263,9 +265,10 @@ internal static partial class Checker
                 }
 
                 CompareFormat(culture, display, key, contract.Strings[key], neutralFormat, entry);
+                compared++;
             }
 
-            return new FileResult(culture, display, FileStatus.Checked, strings.Count, Skipped(document));
+            return new FileResult(culture, display, FileStatus.Checked, strings.Count, Skipped(document), compared);
         }
 
         private void CompareFormat(string culture, string display, string key, ResxEntry neutralEntry, FormatInspection neutral, ResxEntry entry)

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "resx-check": {
+      "version": "0.1.0",
+      "commands": [
+        "resx-check"
+      ],
+      "rollForward": false
+    }
+  }
+}

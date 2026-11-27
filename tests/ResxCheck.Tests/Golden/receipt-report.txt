@@ -1,0 +1,13 @@
+resx-check 0.1.0
+neutral  Resources/Strings.resx  3 strings, 1 formatted (Resources/resx-check.json)
+
+ro       Resources/Strings.ro.resx  1 finding
+  error  missing-index  Receipt  Resources/Strings.ro.resx:19:5
+         The neutral text of 'Receipt' uses {0} but the ro text does not, so argument 0 is never
+         shown. Put {0} back into the translation.
+         neutral  "Paid {0:C2} to {1}."    uses {0} {1}
+         ro       "Ați plătit către {1}."  uses {1}
+
+ru       Resources/Strings.ru.resx  pass  3 strings; placeholders match in 1 formatted key
+
+1 finding in ro. Exit code 1.

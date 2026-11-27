@@ -5,4 +5,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/ResxCheck.Tests/ResxCheck.Tests.csproj" />
   </Folder>
+  <Folder Name="/examples/">
+    <Project Path="examples/ReceiptApp/ReceiptApp.csproj" />
+  </Folder>
 </Solution>

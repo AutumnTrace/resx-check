@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "resx-check",
+    "version": "0.1.0"
+  },
+  "neutral": {
+    "file": "Resources/Strings.resx",
+    "status": "checked",
+    "stringEntries": 3,
+    "skippedEntries": 0
+  },
+  "manifest": {
+    "file": "Resources/resx-check.json",
+    "formattedKeys": [
+      "Receipt"
+    ]
+  },
+  "cultures": [
+    {
+      "culture": "ro",
+      "file": "Resources/Strings.ro.resx",
+      "status": "checked",
+      "stringEntries": 3,
+      "skippedEntries": 0,
+      "formattedKeysCompared": 1,
+      "findings": 1
+    },
+    {
+      "culture": "ru",
+      "file": "Resources/Strings.ru.resx",
+      "status": "checked",
+      "stringEntries": 3,
+      "skippedEntries": 0,
+      "formattedKeysCompared": 1,
+      "findings": 0
+    }
+  ],
+  "summary": {
+    "findings": 1,
+    "inputErrors": 0,
+    "exitCode": 1
+  },
+  "diagnostics": [
+    {
+      "rule": "missing-index",
+      "kind": "finding",
+      "culture": "ro",
+      "file": "Resources/Strings.ro.resx",
+      "line": 19,
+      "column": 5,
+      "key": "Receipt",
+      "message": "The neutral text of 'Receipt' uses {0} but the ro text does not, so argument 0 is never shown. Put {0} back into the translation.",
+      "evidence": {
+        "index": 0,
+        "neutralText": "Paid {0:C2} to {1}.",
+        "neutralIndices": [
+          0,
+          1
+        ],
+        "text": "Ați plătit către {1}.",
+        "indices": [
+          1
+        ],
+        "neutralLocation": {
+          "file": "Resources/Strings.resx",
+          "line": 19,
+          "column": 5
+        }
+      }
+    }
+  ]
+}
