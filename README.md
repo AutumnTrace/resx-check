@@ -243,7 +243,24 @@ Files worth reading first: [`Checker.cs`](src/ResxCheck/Checking/Checker.cs) (th
 - Git 2.55.0.windows.5 and its Bash for the scripts
 - Chromium 159.0.8154.6 (Playwright build 1255) for the README image
 
-The CI workflow also targets Ubuntu and macOS; see the badge for its current state.
+Fresh-clone run on 2026-11-27, with `NUGET_PACKAGES` and `DOTNET_CLI_HOME` pointed at empty folders
+so that nothing cached on the machine could stand in for the new package:
+
+| Command | Result |
+| --- | --- |
+| the five [Try it](#try-it) commands after `git clone` | pack and tool restore succeed; the headline run prints the report in the image and exits 1 |
+| `dotnet run` in `examples/ReceiptApp` | the three receipt lines shown under Try it; the Romanian one has no amount |
+| `dotnet restore resx-check.slnx --locked-mode` | lock files match |
+| `dotnet build resx-check.slnx -c Release --no-restore` | 0 warnings, 0 errors |
+| `dotnet test --solution resx-check.slnx -c Release --no-build` | 140 passed, 0 failed, 0 skipped |
+| `scripts/build-release.sh v9.9.9` | refused: the tag does not match Version 0.1.0; exit 1 |
+| `scripts/build-release.sh v0.1.0` | smoke test passes in both fresh folders; five files in `artifacts/release` |
+| release zip unzipped outside the repository, `dotnet tool restore --add-source <folder with the .nupkg>`, headline run | exit 1, output identical to `resx-check-example-report-0.1.0.txt`; `dotnet run` builds and prints the receipts |
+| same folder after changing the Romanian text to `Ați plătit {0:C2} către {1}.` | `No findings. Exit code 0.` |
+
+Not run yet: the GitHub Actions workflows. The Ubuntu and macOS jobs, the Windows runner, the
+`gh release create` step and the consumer example in `examples/github-actions` are untested until
+the repository is pushed, and the badge shows no status before then.
 
 ## Releasing
 

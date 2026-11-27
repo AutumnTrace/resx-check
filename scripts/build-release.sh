@@ -30,7 +30,9 @@ scripts/smoke-package.sh artifacts/package artifacts/smoke
 
 mkdir -p artifacts/release
 cp "artifacts/package/resx-check.$version.nupkg" artifacts/release/
-git archive --format=zip --prefix=ReceiptApp/ -o "artifacts/release/resx-check-example-$version.zip" HEAD:examples/ReceiptApp
+# A tree has no date of its own; stamp the entries with the commit date so the zip is reproducible.
+git archive --format=zip --prefix=ReceiptApp/ --mtime="$(git log -1 --format=%cI)" \
+  -o"artifacts/release/resx-check-example-$version.zip" HEAD:examples/ReceiptApp
 cp artifacts/smoke/resx-check-example-report.json "artifacts/release/resx-check-example-report-$version.json"
 cp artifacts/smoke/resx-check-example-report.txt "artifacts/release/resx-check-example-report-$version.txt"
 (cd artifacts/release && sha256sum -- * > SHA256SUMS)
