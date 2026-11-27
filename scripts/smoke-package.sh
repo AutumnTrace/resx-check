@@ -5,8 +5,9 @@
 #   scripts/smoke-package.sh [feed-dir] [out-dir]
 #
 # Uses only committed files (git archive), so commit before running it. Packages are restored into
-# a private NUGET_PACKAGES folder, so a stale copy in the global cache can never stand in for the
-# freshly packed one. Writes the example reports to out-dir.
+# a private NUGET_PACKAGES folder and the SDK keeps its local-tool resolver cache in a private
+# DOTNET_CLI_HOME, so a stale copy can never stand in for the freshly packed one and nothing is left
+# behind that points at the deleted temp folder. Writes the example reports to out-dir.
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
@@ -24,6 +25,7 @@ work=$(mktemp -d -t resx-check-smoke.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 feed=$(native "$feed")
 export NUGET_PACKAGES="$(native "$work/nuget-packages")"
+export DOTNET_CLI_HOME="$(native "$work/cli-home")"
 export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 fail() { echo "smoke: FAIL: $*" >&2; exit 1; }
